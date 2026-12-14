@@ -8,7 +8,7 @@ const initialState = {
 
   export const savePost = createAsyncThunk("posts/savePost", async (postData) => {
     try {
-      const response = await axios.post('http://localhost:3001/savePost', {
+      const response = await axios.post('https://files-postit-server1.onrender.com/savePost', {
         postMsg: postData.postMsg,
         email: postData.email,
       });
@@ -22,7 +22,7 @@ const initialState = {
 
  export const getPosts = createAsyncThunk("post/getPosts", async () => {
   try {
-    const response = await axios.get("http://localhost:3001/getPosts");
+    const response = await axios.get("https://files-postit-server1.onrender.com/getPosts");
     return response.data.posts;
   }
   catch (error) {
@@ -35,7 +35,7 @@ export const deletePost = createAsyncThunk(
   async (postId) => {
     try {
       const response = await axios.delete(
-        `http://localhost:3001/deletePost/${postId}`
+        `https://files-postit-server1.onrender.com/deletePost/${postId}`
       );
       return response.data.post;
     }
